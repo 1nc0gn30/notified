@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Notified</string>
+    <string name="focus_tile_label">Drive Shift</string>
+    <string name="widget_description">Waiting to-dos, today\'s captures, and 1-tap Shift toggle.</string>
+    <string name="shortcut_briefing">Catch-Up</string>
+    <string name="shortcut_briefing_long">10-Second Catch-Up Briefing</string>
+    <string name="shortcut_todos">To-dos</string>
+    <string name="shortcut_todos_long">Open Action Queue</string>
+    <string name="shortcut_ai">Notified AI</string>
+    <string name="shortcut_ai_long">Local Gemma Task Agent</string>
+    <string name="shortcut_map">Map</string>
+    <string name="shortcut_map_long">Notification Map &amp; Insights</string>
+    <string name="shortcut_search">Search</string>
+    <string name="shortcut_search_long">Search Cleared History</string>
+</resources>
