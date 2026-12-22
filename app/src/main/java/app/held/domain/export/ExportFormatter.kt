@@ -71,7 +71,7 @@ object ExportFormatter {
         vips: List<ExportVip> = emptyList(),
         smartRules: List<ExportSmartRule> = emptyList(),
     ): String = buildString {
-        append("{\n  \"app\": \"Held\",\n  \"schemaVersion\": 3,\n  \"exportedAt\": ")
+        append("{\n  \"app\": \"Notified\",\n  \"schemaVersion\": 3,\n  \"exportedAt\": ")
         append(exportedAt)
         append(",\n  \"notifications\": [\n")
         rows.forEachIndexed { index, row ->
@@ -175,14 +175,14 @@ object ExportFormatter {
         val stampFmt = DateTimeFormatter.ofPattern("MMM d, h:mm a")
         return buildString {
             append("---\n")
-            append("title: Held Notification Digest ($dateStr)\n")
+            append("title: Notified Notification Digest ($dateStr)\n")
             append("date: $dateStr\n")
-            append("source: Held v3.0\n")
+            append("source: Notified v4.4.0\n")
             append("captured: ${rows.size}\n")
             append("open_todos: ${todos.count { it.status == "OPEN" }}\n")
-            append("tags: [held, notifications, digest]\n")
+            append("tags: [notified, notifications, digest]\n")
             append("---\n\n")
-            append("# Held Digest · $dateStr\n\n")
+            append("# Notified Digest · $dateStr\n\n")
             append("## Action Queue\n\n")
             val openTodos = todos.filter { it.status != "DONE" }.take(30)
             if (openTodos.isEmpty()) {

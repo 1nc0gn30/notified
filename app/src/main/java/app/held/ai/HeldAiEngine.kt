@@ -490,7 +490,7 @@ class HeldAiEngine(
     }
 
     companion object {
-        private const val TAG = "HeldAI"
+        private const val TAG = "NotifiedAI"
 
         fun isGoogleTensorDevice(): Boolean {
             val soc = if (Build.VERSION.SDK_INT >= 31) Build.SOC_MODEL.orEmpty() else ""

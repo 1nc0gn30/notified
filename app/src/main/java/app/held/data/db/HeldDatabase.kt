@@ -79,7 +79,7 @@ abstract class HeldDatabase : RoomDatabase() {
         }
         return """
             {
-              "app": "Held",
+              "app": "Notified",
               "versionName": "$versionName",
               "versionCode": $versionCode,
               "distribution": "$flavor",

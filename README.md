@@ -5,7 +5,7 @@
 - **Website**: https://notified.space
 - **Privacy Policy**: https://notified.space/privacy/
 - **Latest APK (v4.4.0)**: [GitHub Releases](https://github.com/1nc0gn30/notified/releases/latest)
-- **SHA-256 (`Notified-4.4.0.apk`)**: `f29d7cbb70f0684b257f727c2ccd9640ae102a5ef31de6d256729e08ae020744`
+- **SHA-256 (`Notified-4.4.0.apk`)**: `9c94f412bd4d0e0203e561720c4688819bc22f6bd2dec88786b21f519a843220`
 
 ## Features
 - **Zero network permission** (`INTERNET`, `QUERY_ALL_PACKAGES`, `USE_EXACT_ALARM` stripped)
@@ -30,7 +30,7 @@ Supply your own Android signing keystore in `signing/` (not committed to Git) an
 ./gradlew :app:bundlePlayRelease -PplayAppId=space.notified.app
 ```
 
-Note: Previously named **Held** (`app.held` package ID preserved for seamless in-place upgrades).
+
 
 ---
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform (nullai.sns)

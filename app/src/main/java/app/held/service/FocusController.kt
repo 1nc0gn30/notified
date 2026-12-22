@@ -138,7 +138,7 @@ class FocusController(
                 return "Shift ended. Everything stayed quiet while you were busy."
             }
             return buildString {
-                append("Shift ended. Held saved ")
+                append("Shift ended. Notified saved ")
                 append(if (total == 1) "1 notification" else "$total notifications")
                 if (todos > 0) {
                     append(", with ")

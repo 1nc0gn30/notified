@@ -51,7 +51,7 @@ class Exporter(
     suspend fun shareEncrypted(passphrase: CharArray): Intent {
         val sealed = app.held.domain.backup.BackupCrypto.encrypt(passphrase, jsonText().toByteArray())
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-        val file = File(dir, "held-vault-backup.heldbin")
+        val file = File(dir, "notified-vault-backup.ntfbin")
         file.writeBytes(sealed)
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
         return Intent(Intent.ACTION_SEND).apply {

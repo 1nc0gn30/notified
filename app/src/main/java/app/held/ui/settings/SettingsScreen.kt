@@ -487,7 +487,7 @@ fun SettingsScreen(graph: AppGraph, onOpenAccess: () -> Unit = {}, onOpenAi: () 
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),
                 ) {
-                    Text("Restore / Merge Backup (JSON or .heldbin)")
+                    Text("Restore / Merge Backup (JSON or encrypted)")
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(onClick = {

@@ -129,6 +129,6 @@ class HeldNotificationListener : NotificationListenerService() {
     }
 
     private companion object {
-        const val TAG = "Held"
+        const val TAG = "Notified"
     }
 }

@@ -27,7 +27,7 @@ object BackupCrypto {
     fun decrypt(passphrase: CharArray, payload: ByteArray): ByteArray {
         require(payload.size > MAGIC.length + SALT_LEN + IV_LEN)
         val magic = payload.copyOfRange(0, MAGIC.length).toString(Charsets.US_ASCII)
-        require(magic == MAGIC) { "Not a Held backup" }
+        require(magic == MAGIC) { "Not a Notified backup" }
         val salt = payload.copyOfRange(MAGIC.length, MAGIC.length + SALT_LEN)
         val ivStart = MAGIC.length + SALT_LEN
         val iv = payload.copyOfRange(ivStart, ivStart + IV_LEN)

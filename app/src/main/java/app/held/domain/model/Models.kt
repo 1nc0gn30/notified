@@ -174,12 +174,12 @@ object Removal {
 
     fun label(reason: Int?, removed: Boolean): String? = when {
         !removed -> null
-        reason == null -> "Gone while Held was asleep"
+        reason == null -> "Gone while Notified was asleep"
         reason == CLICK -> "Opened from the shade"
         reason == CANCEL -> "Cleared"
         reason == CANCEL_ALL -> "Cleared with the tray"
         reason == APP_CANCEL || reason == APP_CANCEL_ALL -> "Dismissed by the app"
-        reason == LISTENER_CANCEL || reason == LISTENER_CANCEL_ALL -> "Cleared from Held"
+        reason == LISTENER_CANCEL || reason == LISTENER_CANCEL_ALL -> "Cleared from Notified"
         reason == SNOOZED -> "Snoozed in the shade"
         reason == TIMEOUT -> "Timed out"
         else -> "Removed"
