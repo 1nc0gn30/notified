@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Android Notification History 24-Hour Limit Fix | Notified</title>
+  <meta name="description" content="Android notification history disappears after 24 hours. Keep cleared alerts, 6-digit OTPs, and messages permanently offline in local SQLite with Notified." />
+  <link rel="canonical" href="https://notified.space/android-notification-history-24-hour-limit.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0E100C" />
+
+  <!-- OpenGraph & Twitter Card -->
+  <meta property="og:title" content="Android Notification History 24-Hour Limit Fix | Notified" />
+  <meta property="og:description" content="Why Android 11–15 deletes notification history after 24 hours, and how to save cleared alerts and OTPs permanently offline in local SQLite." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://notified.space/android-notification-history-24-hour-limit.html" />
+  <meta property="og:image" content="https://notified.space/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Notified offline Android notification history vault guide" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@1nc0gn30" />
+  <meta name="twitter:creator" content="@1nc0gn30" />
+  <meta name="twitter:title" content="Android Notification History 24-Hour Limit Fix | Notified" />
+  <meta name="twitter:description" content="Android purges Notification History every 24 hours. Archive months of alerts and OTPs offline in local SQLite with AES-256 export." />
+  <meta name="twitter:image" content="https://notified.space/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" /></noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Why Android Notification History Disappears After 24 Hours (and How to Save It Permanently)",
+        "description": "Technical guide explaining Android 11–15's 24-hour notification history purge limit and how to archive cleared notifications and OTPs offline in local SQLite with AES-256 export.",
+        "url": "https://notified.space/android-notification-history-24-hour-limit.html",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://notified.space/android-notification-history-24-hour-limit.html"
+        },
+        "image": "https://notified.space/og-image.png",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "name": "Neal Frazier",
+          "url": "https://nealfrazier.tech",
+          "sameAs": ["https://github.com/1nc0gn30", "https://nullai.tech"]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Neal Frazier Tech (@1nc0gn30) • NullAI Platform",
+          "url": "https://nullai.tech",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://notified.space/og-image.png"
+          }
+        }
+      },
+      {
+        "@type": ["SoftwareApplication", "MobileApplication"],
+        "name": "Notified — Offline Android Notification History & Vault",
+        "url": "https://notified.space/",
+        "downloadUrl": "https://github.com/1nc0gn30/notified/releases/latest",
+        "softwareVersion": "4.4.0",
+        "operatingSystem": "Android 10+",
+        "applicationCategory": "ProductivityApplication",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Notified Home",
+            "item": "https://notified.space/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Android Notification History 24-Hour Limit",
+            "item": "https://notified.space/android-notification-history-24-hour-limit.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does Android notification history disappear after 24 hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Android's system NotificationHistoryManager enforces a fixed 24-hour retention window across Android 11, 12, 13, 14, and 15. Any alert older than 24 hours is automatically purged from the system log to limit storage overhead, and stock Android provides no setting to extend that timer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I recover Android notifications older than 24 hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once stock Android purges a notification after 24 hours, the system log deletes it permanently and it cannot be restored retroactively. To keep future notifications past 24 hours, you need an on-device NotificationListenerService app like Notified archiving alerts into a local database as they arrive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I save Android notification history permanently without cloud risk?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install Notified on Android 10+ and grant Notification Access. Notified strips android.permission.INTERNET at build time so no alert can leave your phone, stores months of searchable notifications and OTPs in local SQLite, and exports AES-256-GCM encrypted local backups plus JSON, CSV, or Markdown."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Android 14 or Android 15 allow searching or exporting notification history?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Stock Android 14 and Android 15 only show a chronological list of the last 24 hours grouped by app. There is no keyword search, no 6-digit OTP extraction, and no CSV, JSON, or encrypted export option."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does keeping a local notification vault drain Android battery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Android's NotificationListenerService is event-driven: the OS only wakes the listener when a notification is posted or dismissed, writing a single lightweight row to local SQLite with zero background network polling."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root, [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0E100C;
+      --bg-surface: #151912;
+      --bg-elevated: #1C2218;
+      --bg-glass: rgba(14, 16, 12, 0.86);
+      --border: #2B3325;
+      --border-strong: #3E4836;
+      --ink: #EFECE2;
+      --ink-2: #B8BCAB;
+      --muted: #8E9480;
+      --amber: #F0B45A;
+      --amber-soft: rgba(240, 180, 90, 0.12);
+      --amber-ink: #0E100C;
+      --sage: #8FCB8A;
+      --sage-soft: rgba(143, 203, 138, 0.12);
+      --code-bg: #10130E;
+      --glow: rgba(143, 203, 138, 0.10);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #F7F4EC;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #EFECE2;
+      --bg-glass: rgba(247, 244, 236, 0.90);
+      --border: #D9D4C6;
+      --border-strong: #BEB8A6;
+      --ink: #191B15;
+      --ink-2: #464A3E;
+      --muted: #5C6053;
+      --amber: #945B00;
+      --amber-soft: rgba(148, 91, 0, 0.09);
+      --amber-ink: #FFFFFF;
+      --sage: #245222;
+      --sage-soft: rgba(36, 82, 34, 0.09);
+      --code-bg: #F0ECE0;
+      --glow: rgba(36, 82, 34, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 65% 38% at 70% -5%, var(--glow), transparent 72%);
+      color: var(--ink);
+      font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    .wide-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+    }
+    .brand-name {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--sage);
+      background: var(--sage-soft);
+      border: 1px solid rgba(143, 203, 138, 0.28);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav a {
+      text-decoration: none;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+    .nav a:hover, .nav a[aria-current="page"] { color: var(--amber); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .btn:hover { border-color: var(--amber); background: var(--bg-elevated); }
+    .btn-primary {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--amber-ink);
+    }
+    .btn-primary:hover { background: var(--amber); opacity: 0.92; }
+    .btn-icon { width: 44px; padding: 0; }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 28px 0 14px;
+    }
+    .breadcrumb a { text-decoration: none; color: var(--sage); }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(28px, 4.4vw, 44px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+    }
+    .meta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .direct-answer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--sage);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 32px;
+    }
+    .direct-answer-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin: 0 0 8px;
+    }
+    .direct-answer p { margin: 0; color: var(--ink); font-size: 16px; }
+
+    article section {
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+    }
+    h2 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+    }
+    h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 18px;
+      margin: 0 0 8px;
+    }
+    p { margin: 0 0 16px; color: var(--ink-2); }
+    strong { color: var(--ink); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-surface);
+      margin: 20px 0 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 14.5px;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--bg-elevated);
+    }
+    td { color: var(--ink-2); }
+    .yes { color: var(--sage); font-weight: 600; }
+    .no { color: var(--muted); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .step-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .card p { margin: 0; font-size: 14.5px; }
+
+    .code-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+      color: var(--ink);
+      margin: 16px 0;
+    }
+    .code-ok { color: var(--sage); }
+    .code-rm { color: #E27A7A; }
+    [data-theme="light"] .code-rm { color: #A61C1C; }
+
+    .cta-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--amber);
+      border-radius: 16px;
+      padding: 26px;
+      margin-top: 16px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .faq-list { display: grid; gap: 12px; margin-top: 16px; }
+    details.faq {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+    }
+    details.faq summary::after {
+      content: "+";
+      font-family: "JetBrains Mono", monospace;
+      color: var(--amber);
+      font-size: 18px;
+      line-height: 1;
+    }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin: 10px 0 0; font-size: 14.5px; }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      margin-top: 36px;
+      padding: 28px 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer a { text-decoration: none; color: var(--ink-2); }
+    .footer a:hover { color: var(--amber); }
+
+    @media (max-width: 780px) {
+      .nav { display: none; }
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container, .wide-container { padding: 0 16px; }
+      .header-inner { padding: 10px 16px; }
+      .brand-tag { display: none; }
+      .cta-row .btn { width: 100%; }
+      .direct-answer { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/notified-logo-96.webp" alt="Notified geometric amber vault bell icon" width="34" height="34" decoding="async" />
+        <span class="brand-name">Notified</span>
+        <span class="brand-tag">v4.4.0 · Offline</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/android-notification-history-24-hour-limit.html" aria-current="page">24-Hour Limit Guide</a>
+        <a href="/#verify">Verify APK</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-icon" id="themeToggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light or dark theme">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="btn btn-primary" href="/#download">Get APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Notified Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Android Notification History 24-Hour Limit</span>
+    </nav>
+
+    <article>
+      <p class="eyebrow">ANDROID 11–15 TECHNICAL GUIDE · OFFLINE VAULT</p>
+      <h1>Why Android Notification History Disappears After 24 Hours (and How to Save It Permanently)</h1>
+      <div class="meta-row">
+        <span>Updated Dec 26, 2026</span>
+        <span>·</span>
+        <span>Applies to Android 11, 12, 13, 14 &amp; 15</span>
+        <span>·</span>
+        <span>100% Offline Solution</span>
+      </div>
+
+      <div class="direct-answer">
+        <p class="direct-answer-label">Direct Answer</p>
+        <p><strong>Android's built-in Notification History hard-deletes alerts after 24 hours</strong> on Android 11 through 15 with no setting to extend retention, no keyword search, and no export. To save Android notification history permanently without cloud exposure, use <strong>Notified</strong>: it strips <code>android.permission.INTERNET</code> at build time, archives cleared notifications and 6-digit OTPs into local SQLite for months, and exports AES-256-GCM encrypted backups offline.</p>
+      </div>
+
+      <section id="why-24-hours">
+        <h2>Why Stock Android Purges Notification History Every 24 Hours</h2>
+        <p>Android introduced built-in Notification History in Android 11 inside <strong>Settings → Notifications → Notification history</strong>. Under the hood, Android's system service writes dismissed notifications into a small rolling XML buffer managed by <code>NotificationHistoryDatabase</code>.</p>
+        <p>To prevent that system directory from growing unbounded across low-storage phones, AOSP enforces a strict <strong>24-hour expiration window</strong> (and caps recent snoozed/dismissed slices). Once an alert passes 24 hours—whether it was a bank security code, a client address, a delivery confirmation, or a message you swiped away by accident—Android deletes it automatically.</p>
+        <p>Even on Pixel, Samsung Galaxy (One UI), OnePlus, and Motorola devices running Android 14 or 15, there is no toggle to keep stock history for 30 or 90 days, no full-text search bar inside the log, and no way to export records.</p>
+      </section>
+
+      <section id="comparison">
+        <h2>Built-In Android History vs. Notified Local SQLite Vault</h2>
+        <p>Most Play Store notification history apps fix the 24-hour limit by bundling ad SDKs, analytics trackers, and full <code>INTERNET</code> access—exposing private 2FA codes and messages to third-party servers. Notified removes network access entirely at compile time.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Stock Android (11–15)</th>
+                <th>Notified (v4.4.0)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Retention Window</strong></td>
+                <td class="no">Fixed 24-hour purge</td>
+                <td class="yes">Configurable months (default 90 days) in local SQLite</td>
+              </tr>
+              <tr>
+                <td><strong>Full-Text Search</strong></td>
+                <td class="no">Not supported</td>
+                <td class="yes">Instant offline search by app, sender, tag, or keyword</td>
+              </tr>
+              <tr>
+                <td><strong>6-Digit OTP &amp; Code Capture</strong></td>
+                <td class="no">Plain text only</td>
+                <td class="yes">Auto-extracts 6-digit &amp; spaced OTPs for 1-tap copy</td>
+              </tr>
+              <tr>
+                <td><strong>Export &amp; Backups</strong></td>
+                <td class="no">None</td>
+                <td class="yes">AES-256-GCM encrypted backup + JSON, CSV, Markdown</td>
+              </tr>
+              <tr>
+                <td><strong>Network Permission</strong></td>
+                <td>System service</td>
+                <td class="yes">0 bytes egress (<code>INTERNET</code> stripped at build time)</td>
+              </tr>
+              <tr>
+                <td><strong>Android Cloud Auto Backup</strong></td>
+                <td>OS managed</td>
+                <td class="yes">Disabled (<code>android:allowBackup="false"</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="how-to-save">
+        <h2>How to Save Android Notification History Permanently Offline</h2>
+        <p>Setting up a permanent, zero-internet notification archive takes under two minutes on any Android 10+ phone:</p>
+        <div class="steps-grid">
+          <div class="card">
+            <span class="step-num">Step 01</span>
+            <h3>Install Notified APK</h3>
+            <p>Download the signed <a href="/#download">Notified v4.4.0 APK</a> from GitHub Releases (free, open source, zero ads, 16 KB ELF page aligned).</p>
+          </div>
+          <div class="card">
+            <span class="step-num">Step 02</span>
+            <h3>Grant Notification Access</h3>
+            <p>Enable <code>BIND_NOTIFICATION_LISTENER_SERVICE</code> when prompted. Android's OS will deliver posted and dismissed notifications directly to your local SQLite vault.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">Step 03</span>
+            <h3>Set Your Retention &amp; Smart Rules</h3>
+            <p>Keep 90+ days of searchable history locally, pin VIP senders, and auto-sweep noisy promo alerts from the shade without losing the underlying record.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">Step 04</span>
+            <h3>Export Encrypted Local Backups</h3>
+            <p>Whenever you switch phones or want a permanent archive, export an <strong>AES-256-GCM encrypted backup</strong> or human-readable JSON, CSV, or Markdown file directly to local storage.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="verify-offline">
+        <h2>Verify Zero Network Access Yourself</h2>
+        <p>Notifications contain two-factor codes, financial alerts, and private messages. You should not have to take a privacy policy on faith. Notified strips network and package-query permissions via Gradle manifest merger (<code>tools:node="remove"</code>), which you can verify locally with Android's <code>aapt2</code> tool:</p>
+        <pre class="code-box">$ aapt2 dump permissions Notified-4.4.0.apk
+<span class="code-rm">- android.permission.INTERNET (absent — removed at build time)</span>
+<span class="code-rm">- android.permission.ACCESS_NETWORK_STATE (absent)</span>
+<span class="code-rm">- android.permission.QUERY_ALL_PACKAGES (absent)</span>
+<span class="code-ok">+ android.permission.BIND_NOTIFICATION_LISTENER_SERVICE</span>
+<span class="code-ok">+ android.permission.POST_NOTIFICATIONS</span></pre>
+        <p>Read the full permission breakdown and Play Data Safety audit on the <a href="/privacy/">Notified Privacy Policy</a> page.</p>
+
+        <div class="cta-box">
+          <p class="eyebrow" style="margin-bottom:6px;">FREE · OPEN SOURCE · ZERO ADS</p>
+          <h3 style="font-size:22px;margin-bottom:8px;">Stop losing dismissed notifications after 24 hours.</h3>
+          <p style="margin-bottom:0;">Download Notified v4.4.0 for Android 10+ and keep a permanent, searchable, strictly offline SQLite notification archive.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/#download">Download Notified APK (v4.4.0)</a>
+            <a class="btn" href="/">Explore All Features</a>
+            <a class="btn" href="/privacy/">Inspect Privacy &amp; Permissions</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>Why does Android notification history disappear after 24 hours?</summary>
+            <p>Android's system <code>NotificationHistoryManager</code> enforces a fixed 24-hour retention window across Android 11, 12, 13, 14, and 15. Any alert older than 24 hours is automatically purged from the system log to limit storage overhead, and stock Android provides no setting to extend that timer.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I recover Android notifications older than 24 hours?</summary>
+            <p>Once stock Android purges a notification after 24 hours, the system log deletes it permanently and it cannot be restored retroactively. To keep future notifications past 24 hours, you need an on-device <code>NotificationListenerService</code> app like Notified archiving alerts into a local database as they arrive.</p>
+          </details>
+          <details class="faq">
+            <summary>How can I save Android notification history permanently without cloud risk?</summary>
+            <p>Install Notified on Android 10+ and grant Notification Access. Notified strips <code>android.permission.INTERNET</code> at build time so no alert can leave your phone, stores months of searchable notifications and OTPs in local SQLite, and exports AES-256-GCM encrypted local backups plus JSON, CSV, or Markdown.</p>
+          </details>
+          <details class="faq">
+            <summary>Does Android 14 or Android 15 allow searching or exporting notification history?</summary>
+            <p>No. Stock Android 14 and Android 15 only show a chronological list of the last 24 hours grouped by app. There is no keyword search, no 6-digit OTP extraction, and no CSV, JSON, or encrypted export option.</p>
+          </details>
+          <details class="faq">
+            <summary>Does keeping a local notification vault drain Android battery?</summary>
+            <p>No. Android's <code>NotificationListenerService</code> is event-driven: the OS only wakes the listener when a notification is posted or dismissed, writing a single lightweight row to local SQLite with zero background network polling.</p>
+          </details>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="wide-container footer">
+    <div>Engineered by Neal Frazier Tech (<a href="https://github.com/1nc0gn30" target="_blank" rel="noopener noreferrer">@1nc0gn30</a>) • <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">NullAI Platform</a></div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/android-notification-history-24-hour-limit.html">24-Hour Limit Guide</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="https://github.com/1nc0gn30/notified" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a>
+      <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" title="Solana tip address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK">SOL Tip</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const THEME_KEY = 'notified-theme';
+      const root = document.documentElement;
+      const sun = document.getElementById('iconSun');
+      const moon = document.getElementById('iconMoon');
+      function applyTheme(t) {
+        const next = t === 'light' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        sun.style.display = next === 'dark' ? 'block' : 'none';
+        moon.style.display = next === 'light' ? 'block' : 'none';
+        try { localStorage.setItem(THEME_KEY, next); } catch {}
+      }
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+      const saved = (() => { try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch { return 'dark'; } })();
+      applyTheme(saved);
+    })();
+  </script>
+</body>
+</html>

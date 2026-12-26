@@ -30,6 +30,11 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[redirects]]
+  from = "/android-notification-history-24-hour-limit"
+  to = "/android-notification-history-24-hour-limit.html"
+  status = 200
+
+[[redirects]]
   from = "/privacy"
   to = "/privacy/index.html"
   status = 200
