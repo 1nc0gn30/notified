@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notified — Privacy Policy | Zero Network Permission</title>
+  <meta name="description" content="Notified Android app privacy policy: 100% on-device notification vault with android.permission.INTERNET stripped and zero data collection." />
+  <link rel="canonical" href="https://notified.space/privacy/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:title" content="Notified — Privacy Policy" />
+  <meta property="og:description" content="Zero network permissions, zero telemetry, 100% on-device notification vault for Android." />
+  <meta property="og:url" content="https://notified.space/privacy/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://notified.space/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@1nc0gn30" />
+  <meta name="twitter:creator" content="@1nc0gn30" />
+  <meta name="twitter:image" content="https://notified.space/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" /></noscript>
+  <style>
+    :root, [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0E100C;
+      --card: #151912;
+      --elevated: #1B2017;
+      --border: #2B3325;
+      --ink: #EFECE2;
+      --muted: #B4B8A7;
+      --accent: #F0B45A;
+      --sage: #8FCB8A;
+      --sage-bg: rgba(143, 203, 138, 0.12);
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #F7F4EC;
+      --card: #FFFFFF;
+      --elevated: #EFECE2;
+      --border: #D6D2C4;
+      --ink: #191B15;
+      --muted: #494C40;
+      --accent: #945B00;
+      --sage: #2D5A2B;
+      --sage-bg: rgba(45, 90, 43, 0.10);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+    .btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--sage);
+      background: var(--sage-bg);
+      color: var(--sage);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.1;
+      margin: 0 0 10px;
+      color: var(--accent);
+    }
+    h2 {
+      font-family: "Syne", sans-serif;
+      font-size: 19px;
+      margin: 30px 0 10px;
+      color: var(--accent);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0 0 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--sage);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+    a { color: var(--sage); }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/">
+        <img src="/assets/notified-logo-96.webp" alt="Notified app icon" width="32" height="32" decoding="async" />
+        <span>Notified</span>
+      </a>
+      <div style="display:flex;gap:8px;">
+        <a class="btn" href="/">Back to home</a>
+        <button class="btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme">Theme</button>
+      </div>
+    </header>
+
+    <main>
+    <span class="badge">100% On-Device · Zero Network Permission</span>
+    <h1>Privacy Policy</h1>
+    <p class="meta"><strong>Effective Date:</strong> December 22, 2026 · <strong>Version:</strong> v4.4.0 · <strong>Developer:</strong> Neal Frazier Tech (<a href="https://nullai.tech">nullai.tech</a>)</p>
+
+    <div class="card">
+      <strong>Plain-English Summary:</strong> Notified does not collect, transmit, sell, share, or upload any user data. The Android <code>android.permission.INTERNET</code> permission is explicitly stripped at build time via manifest merger (<code>tools:node="remove"</code>), making network exfiltration technically impossible.
+    </div>
+
+    <h2>1. Zero Data Collection &amp; Zero Network Access</h2>
+    <p>Notified runs exclusively on your Android device. There are no accounts, no cloud servers, no telemetry, no advertising SDKs, and no third-party crash reporters. Because <code>android.permission.INTERNET</code> is removed in the compiled Android manifest, the app cannot open network sockets or connect to the internet.</p>
+
+    <h2>2. On-Device AI Processing (LiteRT-LM)</h2>
+    <p>Notified includes an optional local AI runtime powered by Google AI Edge LiteRT-LM. If you choose to import a local <code>.litertlm</code> or <code>.task</code> model (such as Gemma 4, FunctionGemma, Gemma 3n, or Qwen) from your device storage, all inference and tool execution runs strictly on your device's NPU, CPU, or GPU. Prompts, notification content, and model outputs never leave your device, and you can unload or delete imported model files anytime inside <strong>Notified AI &rarr; Model &amp; Policy</strong>.</p>
+
+    <h2>3. Permissions Used Strictly On-Device</h2>
+    <ul>
+      <li><strong>Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Core functionality. Reads incoming notifications (app name, title, sender, message text, channel, and timestamp) solely to build searchable local history in private SQLite storage, extract verification codes and to-dos, run Smart Rules, and render local noise maps.</li>
+      <li><strong>Post Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Displays your optional daily recap, snooze reminders, and post-shift digest locally.</li>
+      <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>, optional):</strong> Renders the optional Floating Triage HUD orb and searchable overlay panel when enabled in Settings. Disabled by default and auto-hides while Notified is open.</li>
+      <li><strong>Bluetooth Connect (<code>BLUETOOTH_CONNECT</code>, optional):</strong> Detects connection to a car or headset Bluetooth device you select in Settings to toggle Driving Shift mode automatically.</li>
+      <li><strong>Alarms &amp; Reminders (<code>SCHEDULE_EXACT_ALARM</code>, optional):</strong> Fires your chosen daily recap at the exact configured hour; falls back to WorkManager when not granted.</li>
+    </ul>
+
+    <h2>4. Storage, Backups &amp; Instant Deletion</h2>
+    <p>All notification records, tags, rules, VIP contacts, and to-dos stay inside Android's sandboxed private storage (with Android Auto Backup disabled via <code>allowBackup="false"</code>).</p>
+    <ul>
+      <li><strong>Retention:</strong> Automatically prunes records older than your chosen window (default 90 days) in Settings.</li>
+      <li><strong>Export &amp; Backup:</strong> You may manually export your local vault as JSON, AES-256-GCM encrypted backup, CSV, or Obsidian Markdown via Android's share sheet.</li>
+      <li><strong>Instant Deletion:</strong> Delete all captured notifications, search index rows, to-dos, and shift logs in one tap under <strong>Settings &rarr; Vault Health &rarr; Wipe local history</strong>, or uninstall Notified to remove all app data permanently.</li>
+    </ul>
+
+    <h2>5. Open Source Verification</h2>
+    <p>Verify permissions and source code directly at <a href="https://github.com/1nc0gn30/notified">github.com/1nc0gn30/notified</a>, or inspect any compiled APK with <code>aapt2 dump permissions Notified-4.4.0.apk</code> to confirm <code>INTERNET</code> is absent.</p>
+
+    <h2>6. Children's Privacy &amp; Contact</h2>
+    <p>Notified is a general-audience productivity utility and does not knowingly collect personal information from anyone, including children under 13.</p>
+    <p>Developer: Neal Frazier Tech (@1nc0gn30)<br />
+    Website: <a href="https://notified.space">https://notified.space</a> · <a href="https://nullai.tech">https://nullai.tech</a><br />
+    GitHub: <a href="https://github.com/1nc0gn30/notified">https://github.com/1nc0gn30/notified</a></p>
+
+    </main>
+
+    <footer>Engineered by Neal Frazier Tech (@1nc0gn30) &bull; NullAI Platform (nullai.sns)</footer>
+  </div>
+  <script>
+    const key = 'notified-theme';
+    const root = document.documentElement;
+    const saved = localStorage.getItem(key);
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem(key, next); } catch {}
+    });
+  </script>
+</body>
+</html>

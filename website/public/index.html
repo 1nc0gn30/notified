@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notified — Offline Android Notification History &amp; Vault</title>
+  <meta name="description" content="Save Android notification history 100% offline. Notified strips INTERNET permission, indexes cleared alerts &amp; OTPs in local SQLite, and runs LiteRT-LM AI." />
+  <link rel="canonical" href="https://notified.space/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0E100C" />
+
+  <!-- OpenGraph & Twitter Card -->
+  <meta property="og:title" content="Notified — Offline Android Notification History &amp; Vault" />
+  <meta property="og:description" content="Save Android notification history 100% offline. Zero internet permission, zero ads, local SQLite OTP archive, visual noise maps, and LiteRT-LM AI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://notified.space/" />
+  <meta property="og:image" content="https://notified.space/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Notified — Offline Android Notification History &amp; Vault with zero internet permission" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@1nc0gn30" />
+  <meta name="twitter:creator" content="@1nc0gn30" />
+  <meta name="twitter:title" content="Notified — Offline Android Notification History &amp; Vault" />
+  <meta name="twitter:description" content="Clear the shade. Keep what matters. Offline Android notification history with android.permission.INTERNET stripped at build time." />
+  <meta name="twitter:image" content="https://notified.space/og-image.png" />
+
+  <link rel="preload" as="image" imagesrcset="/assets/hero-art-480.webp 480w, /assets/hero-art-800.webp 800w, /assets/hero-art-1200.webp 1200w" imagesizes="(max-width: 960px) calc(100vw - 32px), 510px" type="image/webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" /></noscript>
+
+  <!-- SEO / AEO / GEO Schema.org Graph -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["SoftwareApplication", "MobileApplication"],
+        "name": "Notified — Offline Android Notification History & Vault",
+        "alternateName": "Notified",
+        "url": "https://notified.space/",
+        "image": "https://notified.space/og-image.png",
+        "downloadUrl": "https://github.com/1nc0gn30/notified/releases/latest",
+        "softwareVersion": "4.4.0",
+        "operatingSystem": "Android 10+",
+        "applicationCategory": "ProductivityApplication",
+        "keywords": "offline android notification history app, android notification logger privacy, local sqlite notification vault, LiteRT-LM on-device AI",
+        "featureList": [
+          "android.permission.INTERNET stripped at build time",
+          "Searchable local SQLite notification history beyond Android's 24-hour limit",
+          "6-digit OTP extraction and 10-second briefing",
+          "4-mode visual attention and signal-to-noise maps",
+          "AES-256-GCM encrypted local backup plus JSON, CSV, and Markdown export",
+          "Optional on-device LiteRT-LM AI models (Gemma 4, FunctionGemma, Gemma 3n, Qwen)"
+        ],
+        "description": "100% offline Android notification history and vault app that strips android.permission.INTERNET at build time, indexes cleared notifications in local SQLite, extracts OTPs and action items, maps attention flow, and supports optional on-device LiteRT-LM models.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "Neal Frazier",
+          "url": "https://nealfrazier.tech",
+          "sameAs": [
+            "https://github.com/1nc0gn30",
+            "https://nullai.tech"
+          ]
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Neal Frazier Tech (@1nc0gn30) • NullAI Platform",
+          "url": "https://nullai.tech",
+          "sameAs": [
+            "https://github.com/1nc0gn30/notified",
+            "https://nullai.sns"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can Notified send my notifications to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. android.permission.INTERNET is explicitly removed via manifest merger (tools:node=\"remove\"), so the compiled APK cannot open network connections. All storage stays in sandboxed local SQLite with Android Auto Backup disabled."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Notified different from Android's built-in Notification History?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Android's built-in Notification History clears logs after 24 hours, lacks full-text search, and cannot export archives. Notified stores searchable local SQLite history for your chosen retention window (default 90 days), extracts OTPs, runs conditional Smart Rules, and exports AES-256 encrypted backups, JSON, CSV, or Markdown strictly offline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the on-device AI agent work without internet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Notified bundles Google AI Edge LiteRT-LM. You can import local .litertlm or .task models (such as Gemma 4, FunctionGemma, Gemma 3n, or Qwen) from device storage. Inference runs strictly on your phone's NPU, CPU, or GPU with zero cloud calls."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Notified free and open source?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Notified is 100% free with zero ads, zero accounts, and zero paywalls. Android APK releases and source code are available at https://github.com/1nc0gn30/notified. Optional support is accepted via Stripe Buy Us a Coffee or Solana tips."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I update from an earlier build?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Notified keeps the original signing certificate and Android package identifier on sideload builds, so installing Notified v4.4.0 upgrades in place without losing your local notification history, Smart Rules, or VIP contacts."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root, [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0E100C;
+      --bg-surface: #151912;
+      --bg-elevated: #1C2218;
+      --bg-glass: rgba(14, 16, 12, 0.84);
+      --border: #2B3325;
+      --border-strong: #3E4836;
+      --ink: #EFECE2;
+      --ink-2: #B8BCAB;
+      --muted: #848A77;
+      --amber: #F0B45A;
+      --amber-soft: rgba(240, 180, 90, 0.12);
+      --amber-ink: #0E100C;
+      --sage: #8FCB8A;
+      --sage-soft: rgba(143, 203, 138, 0.12);
+      --code-bg: #10130E;
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      --glow: rgba(240, 180, 90, 0.13);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #F7F4EC;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #EFECE2;
+      --bg-glass: rgba(247, 244, 236, 0.88);
+      --border: #D9D4C6;
+      --border-strong: #BEB8A6;
+      --ink: #191B15;
+      --ink-2: #464A3E;
+      --muted: #65695B;
+      --amber: #945B00;
+      --amber-soft: rgba(148, 91, 0, 0.09);
+      --amber-ink: #FFFFFF;
+      --sage: #2D5A2B;
+      --sage-soft: rgba(45, 90, 43, 0.09);
+      --code-bg: #F0ECE0;
+      --shadow: 0 18px 44px rgba(25, 27, 21, 0.08);
+      --glow: rgba(148, 91, 0, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 65% 42% at 70% -5%, var(--glow), transparent 72%);
+      color: var(--ink);
+      font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+    }
+    .brand-name {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--sage);
+      background: var(--sage-soft);
+      border: 1px solid rgba(143, 203, 138, 0.28);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav a {
+      text-decoration: none;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      transition: color 140ms ease;
+    }
+    .nav a:hover { color: var(--amber); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+    }
+    .btn:hover { border-color: var(--amber); background: var(--bg-elevated); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--amber-ink);
+    }
+    .btn-primary:hover {
+      background: var(--amber);
+      opacity: 0.92;
+    }
+    .btn-icon { width: 40px; padding: 0; }
+    .btn-lg { height: 46px; padding: 0 22px; font-size: 14.5px; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin: 0 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--sage);
+    }
+    h1 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(32px, 4.3vw, 48px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+    }
+    .hero-copy {
+      color: var(--ink-2);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 52ch;
+      margin: 0 0 26px;
+    }
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .hero-visual {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #0E100C;
+      box-shadow: var(--shadow);
+    }
+    .hero-visual img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .hero-overlay-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(14, 16, 12, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(240, 180, 90, 0.28);
+      color: #EFECE2;
+    }
+    .hero-overlay-badge img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Anchor Seam + Proof Strip */
+    .seam {
+      height: 2px;
+      background: linear-gradient(90deg, var(--amber), var(--sage) 55%, transparent);
+      opacity: 0.72;
+      margin-bottom: 32px;
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 64px;
+    }
+    .proof-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .proof-num {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--amber);
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+    .proof-label {
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    /* Sections */
+    .section {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      max-width: 62ch;
+      margin-bottom: 30px;
+    }
+    h2 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(26px, 3.2vw, 34px);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+    }
+    .section-sub {
+      color: var(--ink-2);
+      margin: 0;
+      font-size: 15px;
+    }
+
+    /* Bento Features */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 140ms ease;
+    }
+    .feature-card:hover { border-color: var(--amber); }
+    .feature-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .feature-card h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 18px;
+      margin: 0;
+    }
+    .feature-card p {
+      color: var(--ink-2);
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* Interactive Gallery */
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .tab-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .tab.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .gallery-stage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .phone-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .phone-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #0E100C;
+    }
+    .phone-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .phone-caption {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin: 0;
+    }
+    .phone-caption strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Security / Code Split */
+    .verify-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .code-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 0;
+      color: var(--ink);
+    }
+    .code-ok { color: var(--sage); }
+    .code-rm { color: #E27A7A; }
+    [data-theme="light"] .code-rm { color: #A61C1C; }
+
+    /* Download Box */
+    .download-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--amber);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .hash-line {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      word-break: break-all;
+      margin-top: 12px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+    details.faq {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq summary::after {
+      content: "+";
+      font-family: "JetBrains Mono", monospace;
+      color: var(--amber);
+      font-size: 18px;
+      line-height: 1;
+    }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p {
+      margin: 10px 0 0;
+      color: var(--ink-2);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+      padding: 28px 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer a { text-decoration: none; color: var(--ink-2); }
+    .footer a:hover { color: var(--amber); }
+
+    @media (max-width: 960px) {
+      .hero, .verify-grid, .download-box { grid-template-columns: 1fr; }
+      .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .header-inner { padding: 10px 16px; }
+      .brand-tag { display: none; }
+      .header-actions .btn-primary span { display: none; }
+      .header-actions .btn-primary { width: 40px; padding: 0; }
+      .hero { padding: 32px 0 36px; gap: 28px; }
+      .bento, .gallery-stage, .proof-grid { grid-template-columns: 1fr; }
+      .hero-ctas .btn { width: 100%; }
+      .hero-overlay-badge {
+        position: static;
+        border-radius: 0;
+        border: 0;
+        border-top: 1px solid rgba(240, 180, 90, 0.24);
+      }
+      .download-box { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/notified-logo-96.webp" alt="Notified geometric amber vault bell icon" width="34" height="34" decoding="async" />
+        <span class="brand-name">Notified</span>
+        <span class="brand-tag">v4.4.0 · Offline</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#screens">Screens</a>
+        <a href="#verify">Verify</a>
+        <a href="#faq">FAQ</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-icon" id="themeToggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light or dark theme">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="btn btn-primary" href="#download" aria-label="Download Notified Android APK">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span>Get APK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>ANDROID 10+ · ZERO INTERNET PERMISSION</p>
+        <h1>Clear the shade. Keep what matters.</h1>
+        <p class="hero-copy">Notified archives every Android notification locally in SQLite so you can swipe away noise freely without losing verification codes, client messages, or shift offers. Optional on-device AI via LiteRT-LM runs strictly on your phone.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="#download">Download Android APK (v4.4.0)</a>
+          <a class="btn btn-lg" href="https://github.com/1nc0gn30/notified" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        </div>
+        <div class="hero-meta">
+          <span>android.permission.INTERNET stripped</span>
+          <span>·</span>
+          <span>16 KB ELF aligned</span>
+          <span>·</span>
+          <span>Free · Zero ads</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <picture>
+          <source type="image/webp" srcset="/assets/hero-art-480.webp 480w, /assets/hero-art-800.webp 800w, /assets/hero-art-1200.webp 1200w" sizes="(max-width: 960px) calc(100vw - 32px), 510px" />
+          <img src="/assets/hero-art-800.webp" alt="Layered translucent notification cards settling calmly into the Notified amber vault ring with a sage offline indicator dot" width="1600" height="900" fetchpriority="high" decoding="sync" />
+        </picture>
+        <div class="hero-overlay-badge">
+          <img src="/assets/notified-logo-96.webp" alt="Notified vault icon" width="40" height="40" decoding="async" />
+          <div>
+            <div style="font-weight:600;font-size:13.5px;">Notified Vault · Local Only</div>
+            <div class="mono" style="font-size:11px;color:#8FCB8A;">0 bytes egress · 100% on-device vault</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true"></div>
+
+    <section class="proof-grid" aria-label="Core technical specifications">
+      <div class="proof-card">
+        <div class="proof-num">0</div>
+        <div class="proof-label">Network permissions (<code>INTERNET</code> stripped at compile time)</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">4</div>
+        <div class="proof-label">Visual attention maps: Network, Flow, Pulse, People</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">100%</div>
+        <div class="proof-label">On-device SQLite storage (<code>allowBackup="false"</code>)</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">AES-256</div>
+        <div class="proof-label">Encrypted local backups plus JSON, CSV &amp; Markdown</div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <p class="eyebrow">01 / CAPABILITIES</p>
+        <h2>Built for noisy phones and strict privacy.</h2>
+        <p class="section-sub">Every feature operates directly against your phone's local notification index without accounts, telemetry, or cloud sync.</p>
+      </div>
+
+      <div class="bento">
+        <article class="feature-card">
+          <span class="feature-kicker">Catch-Up</span>
+          <h3>10-Second Briefing</h3>
+          <p>Pulls active 6-digit OTPs (including spaced codes), VIP replies, and delivery stats into one calm view with spoken TTS recap and 1-tap noise sweep.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-kicker">Triage</span>
+          <h3>Smart Action Queue</h3>
+          <p>Separates real humans from brand promos. Extracts copyable codes, missed calls, addresses for Maps, and delivery offer economics (<code>$/mi</code> grading).</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-kicker">Intel</span>
+          <h3>4-Mode Visual Maps</h3>
+          <p>Zoomable App-to-Tag network graph, Sankey attention flow stream, 24-hour Signal vs Noise curve, 7×24 heatmap, and radial Contact Constellation.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-kicker">Automation</span>
+          <h3>Conditional Smart Rules</h3>
+          <p>Auto-sweep noisy channels from the tray, apply tags, promote to-dos, silence quiet-hours intruders, and test rules with a live dry-run simulator.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-kicker">Overlay</span>
+          <h3>Optional Floating HUD</h3>
+          <p>Edge-snapping priority orb (off by default, auto-hides inside Notified) for instant search, inline reply, OTP copy, quick note, and shift timer.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-kicker">Local AI</span>
+          <h3>On-Device LiteRT-LM</h3>
+          <p>Import local <code>.litertlm</code> or <code>.task</code> models (Gemma 4, FunctionGemma, Gemma 3n, Qwen). Runs offline on NPU/CPU/GPU with 1-tap Undo on tool calls.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="screens">
+      <div class="section-head">
+        <p class="eyebrow">02 / INTERFACE</p>
+        <h2>Dark Obsidian &amp; Editorial Ivory parity.</h2>
+        <p class="section-sub">Real sample-data screenshots captured directly from the Android build. Toggle light/dark preview below.</p>
+      </div>
+
+      <div class="gallery-controls">
+        <div class="tab-row" role="group" aria-label="Screenshot theme preview">
+          <button class="tab active" data-shot-mode="dark" type="button">Dark shots</button>
+          <button class="tab" data-shot-mode="light" type="button">Light shots</button>
+        </div>
+        <span class="mono" style="font-size:11.5px;color:var(--muted);">PII-free sample data · Android 10–17</span>
+      </div>
+
+      <div class="gallery-stage">
+        <figure class="phone-card" style="margin:0;">
+          <div class="phone-frame">
+            <img id="shotTimeline" src="/screenshots/timeline-dark.webp" alt="Notified Android timeline screen showing archived notifications grouped by priority and time" width="460" height="1023" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="phone-caption"><strong>Timeline Archive</strong>Searchable cleared history with inline replies and OTP copy.</figcaption>
+        </figure>
+        <figure class="phone-card" style="margin:0;">
+          <div class="phone-frame">
+            <img id="shotAi" src="/screenshots/ai-dark.webp" alt="Notified AI local assistant screen running LiteRT-LM models offline with undoable tool actions" width="460" height="1023" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="phone-caption"><strong>Notified AI (Local)</strong>Plain-English triage, rules, and task control via LiteRT-LM.</figcaption>
+        </figure>
+        <figure class="phone-card" style="margin:0;">
+          <div class="phone-frame">
+            <img id="shotThird" src="/screenshots/map-dark.webp" alt="Notified interactive App-to-Tag notification map and signal-to-noise heatmap" width="460" height="1023" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="phone-caption"><strong>Map &amp; Intel</strong>See which apps interrupt you most and filter out spam bursts.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="verify">
+      <div class="section-head">
+        <p class="eyebrow">03 / VERIFY</p>
+        <h2>Don't trust claims — inspect the APK permissions.</h2>
+        <p class="section-sub">The manifest removes <code>INTERNET</code>, <code>QUERY_ALL_PACKAGES</code>, <code>USE_EXACT_ALARM</code>, and <code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code> before signing.</p>
+      </div>
+
+      <div class="verify-grid">
+        <div class="panel">
+          <h3 style="font-family:Syne,sans-serif;margin:0;">Permission Audit</h3>
+          <pre class="code-box"><span class="code-rm">- android.permission.INTERNET (removed)</span>
+<span class="code-rm">- android.permission.QUERY_ALL_PACKAGES (removed)</span>
+<span class="code-rm">- android.permission.USE_EXACT_ALARM (removed)</span>
+<span class="code-ok">+ BIND_NOTIFICATION_LISTENER_SERVICE (core)</span>
+<span class="code-ok">+ POST_NOTIFICATIONS (local recap)</span>
+<span class="code-ok">+ SYSTEM_ALERT_WINDOW (optional HUD, off)</span>
+<span class="code-ok">+ BLUETOOTH_CONNECT (optional Shift mode)</span></pre>
+        </div>
+        <div class="panel">
+          <h3 style="font-family:Syne,sans-serif;margin:0;">Verify Any Release Locally</h3>
+          <pre class="code-box"># Check compiled permissions
+aapt2 dump permissions Notified-4.4.0.apk
+
+# Confirm 16 KB ELF page alignment &amp; checksum
+sha256sum Notified-4.4.0.apk
+
+# Full policy &amp; Play Data Safety notes
+https://notified.space/privacy/</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="download-box">
+        <div>
+          <p class="eyebrow" style="margin-bottom:8px;">04 / GET NOTIFIED · V4.4.0</p>
+          <h2 style="margin-bottom:10px;">Fresh Android build &amp; source code.</h2>
+          <p style="color:var(--ink-2);margin:0 0 18px;">Install directly on Android 10+ (upgrades earlier sideload installs cleanly in place). Google Play production listing is in progress this week.</p>
+          <div class="hero-ctas" style="margin-bottom:0;">
+            <a class="btn btn-primary btn-lg" id="apkLink" href="https://github.com/1nc0gn30/notified/releases/latest" target="_blank" rel="noopener noreferrer">Download APK on GitHub Releases</a>
+            <a class="btn btn-lg" href="https://github.com/1nc0gn30/notified" target="_blank" rel="noopener noreferrer">View Source Code</a>
+          </div>
+          <div class="hash-line" id="apkSha">v4.4.0 (versionCode 13 · 56 MB) · SHA-256: 9c94f412bd4d0e0203e561720c4688819bc22f6bd2dec88786b21f519a843220</div>
+        </div>
+        <div class="panel" style="background:var(--bg-elevated);align-items:center;text-align:center;">
+          <img src="/assets/notified-logo-192.webp" alt="Notified official app icon" width="96" height="96" loading="lazy" decoding="async" style="border-radius:20px;border:1px solid var(--border-strong);" />
+          <div style="font-weight:700;font-size:15px;">Notified v4.4.0</div>
+          <div class="mono" style="font-size:11.5px;color:var(--muted);">Free · Open Access · Zero Ads</div>
+          <a class="btn" href="/privacy/" style="width:100%;">Read Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <p class="eyebrow">05 / FAQ</p>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Can Notified send my notifications to any server?</summary>
+          <p>No. <code>android.permission.INTERNET</code> is explicitly removed via manifest merger (<code>tools:node="remove"</code>), so the compiled APK cannot open network connections. All storage stays in sandboxed local SQLite with Android Auto Backup disabled.</p>
+        </details>
+        <details class="faq">
+          <summary>How is Notified different from Android's built-in Notification History?</summary>
+          <p>Android's built-in Notification History clears logs after 24 hours, lacks full-text search, and cannot export archives. Notified stores searchable local SQLite history for your chosen retention window (default 90 days), extracts 6-digit OTPs, runs conditional Smart Rules, and exports AES-256 encrypted backups, JSON, CSV, or Markdown strictly offline.</p>
+        </details>
+        <details class="faq">
+          <summary>How does the on-device AI agent work without internet?</summary>
+          <p>Notified bundles Google AI Edge LiteRT-LM. You can import local <code>.litertlm</code> or <code>.task</code> models (such as Gemma 4, FunctionGemma, Gemma 3n, or Qwen) from device storage. Inference runs strictly on your phone's NPU, CPU, or GPU with zero cloud calls.</p>
+        </details>
+        <details class="faq">
+          <summary>Is Notified free and open source?</summary>
+          <p>Yes. Notified is 100% free with zero ads, zero accounts, and zero paywalls. Android APK releases and source code are available at <a href="https://github.com/1nc0gn30/notified" target="_blank" rel="noopener noreferrer">github.com/1nc0gn30/notified</a>. Optional support is accepted via Stripe Buy Us a Coffee or Solana tips.</p>
+        </details>
+        <details class="faq">
+          <summary>How do I update from an earlier build?</summary>
+          <p>Notified keeps the original signing certificate and Android package identifier on sideload builds, so installing Notified v4.4.0 upgrades in place without losing your local notification history, Smart Rules, or VIP contacts.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <div>Engineered by Neal Frazier Tech (<a href="https://github.com/1nc0gn30" target="_blank" rel="noopener noreferrer">@1nc0gn30</a>) • <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">NullAI Platform</a></div>
+    <div class="footer-links">
+      <a href="/privacy/">Privacy</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/1nc0gn30/notified" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a>
+      <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" title="Solana tip address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK">SOL Tip</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const THEME_KEY = 'notified-theme';
+      const root = document.documentElement;
+      const sun = document.getElementById('iconSun');
+      const moon = document.getElementById('iconMoon');
+      const shotTimeline = document.getElementById('shotTimeline');
+      const shotAi = document.getElementById('shotAi');
+      const shotThird = document.getElementById('shotThird');
+
+      function applyShotMode(mode) {
+        document.querySelectorAll('[data-shot-mode]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.shotMode === mode);
+        });
+        if (mode === 'light') {
+          shotTimeline.src = '/screenshots/timeline-light.webp';
+          shotAi.src = '/screenshots/ai-light.webp';
+          shotThird.src = '/screenshots/flow-dark.webp';
+        } else {
+          shotTimeline.src = '/screenshots/timeline-dark.webp';
+          shotAi.src = '/screenshots/ai-dark.webp';
+          shotThird.src = '/screenshots/map-dark.webp';
+        }
+      }
+
+      function applyTheme(t) {
+        const next = t === 'light' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        sun.style.display = next === 'dark' ? 'block' : 'none';
+        moon.style.display = next === 'light' ? 'block' : 'none';
+        applyShotMode(next);
+        try { localStorage.setItem(THEME_KEY, next); } catch {}
+      }
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      document.querySelectorAll('[data-shot-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => applyShotMode(btn.dataset.shotMode));
+      });
+
+      const urlTheme = new URLSearchParams(window.location.search).get('theme');
+      const saved = urlTheme === 'light' || urlTheme === 'dark'
+        ? urlTheme
+        : (() => { try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch { return 'dark'; } })();
+      applyTheme(saved);
+    })();
+  </script>
+</body>
+</html>

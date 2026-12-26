@@ -1,0 +1,18 @@
+# Notified
+
+> 100% offline Android notification vault and local AI triage utility. `android.permission.INTERNET` is stripped at build time.
+
+- **Website**: https://notified.space
+- **Privacy Policy**: https://notified.space/privacy/
+- **Source Code**: https://github.com/1nc0gn30/notified
+- **Downloads**: https://github.com/1nc0gn30/notified/releases/latest
+- **Version**: v4.4.0 (Android, minSdk 29 / targetSdk 37, 16 KB ELF page-aligned)
+- **Developer**: Neal Frazier Tech (@1nc0gn30) • NullAI Platform (https://nullai.tech, nullai.sns)
+- **License / Price**: Free and open access. Zero ads, zero accounts, zero paywalls.
+
+## Core Facts
+- Strips `android.permission.INTERNET` via manifest merger (`tools:node="remove"`), preventing network access technically.
+- Stores notification history strictly in sandboxed local SQLite (`allowBackup="false"`).
+- Features: 10-second Catch-Up Briefing, Smart Action Queue (1-tap OTP copy, missed calls, delivery `$/mile` grading), 4-mode visual mapping (App-Tag Network, Attention Flow, 24h Pulse & Heatmap, People Constellation), conditional Smart Rules, optional Floating Triage HUD, and optional on-device Google AI Edge LiteRT-LM models (Gemma / Qwen).
+- Backups: JSON, AES-256-GCM encrypted backup, CSV, and Obsidian Markdown.
+- Data deletion: 1-tap wipe inside Settings -> Vault Health -> Wipe local history, or uninstalling the app.
