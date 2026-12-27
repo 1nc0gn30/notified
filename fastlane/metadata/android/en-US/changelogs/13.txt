@@ -1,0 +1,5 @@
+Notified v4.4.0 (versionCode 13)
+- Added in-app Notified logo mark and updated octagonal vault-bell vector icon
+- Cleaned user-visible strings across the app
+- Verified INTERNET, QUERY_ALL_PACKAGES, and USE_EXACT_ALARM stripped at compile time
+- SHA-256 (Notified-4.4.0.apk): 9c94f412bd4d0e0203e561720c4688819bc22f6bd2dec88786b21f519a843220

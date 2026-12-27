@@ -1,0 +1,22 @@
+Notified is an offline-first Android notification vault and optional on-device AI triage utility. The app explicitly strips android.permission.INTERNET at compile time via manifest merger (tools:node="remove"), so captured notifications stay strictly in local SQLite storage with Android Auto Backup disabled (allowBackup="false").
+
+Key Features:
+- Zero Network Permission: INTERNET, QUERY_ALL_PACKAGES, and USE_EXACT_ALARM are removed from the compiled manifest. No accounts, ads, telemetry, or cloud sync.
+- 10-Second Catch-Up Briefing: Extracts active 6-digit OTPs (including spaced codes), VIP direct replies, and delivery stats into one calm view with 1-tap noise sweep.
+- Smart Action Queue: Groups real conversations separately from promotions, pulls missed calls and street addresses, and calculates delivery $/mile grading.
+- 4-Mode Visual Maps: App-Tag Network graph, Attention Flow (Sankey), 24-hour Pulse & Heatmap, and radial People Constellation.
+- Conditional Smart Rules: Automate sweeping noisy channels, tagging, promoting to-dos, and quiet-hours filtering with a dry-run simulator.
+- Optional Floating Triage HUD: Edge-snapping overlay (disabled by default; auto-hides inside Notified) for quick search, inline reply, and OTP copy.
+- Optional On-Device AI (LiteRT-LM): Import local .litertlm or .task models (Gemma / Qwen) from device storage. Inference runs strictly offline on CPU/GPU/NPU; no models are bundled or downloaded.
+- Local Backups & Exports: Export your vault manually as JSON, AES-256-GCM encrypted backup, CSV, or Obsidian Markdown.
+
+Permissions Used Strictly On-Device:
+- BIND_NOTIFICATION_LISTENER_SERVICE: Core notification history indexing.
+- POST_NOTIFICATIONS: Local daily recap and snooze reminders.
+- SYSTEM_ALERT_WINDOW (optional): Floating Triage HUD when enabled.
+- BLUETOOTH_CONNECT (optional): Automatic Driving Shift mode on selected car/headset devices.
+- SCHEDULE_EXACT_ALARM (optional): Exact timing for local daily recaps.
+- RECEIVE_BOOT_COMPLETED: Restores listener/reminder scheduling after reboot.
+
+Verify compiled APK permissions locally with:
+aapt2 dump permissions Notified-4.4.0.apk
