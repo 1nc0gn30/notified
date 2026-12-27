@@ -1,39 +1,40 @@
-# Held 2.1.0 build
+# Notified v4.4.0 Build Guide
 
-Commit: `06aee127e6346c525ab0f66003083947547fe3af`
-Branch: `cursor/held-v2-3758`
-applicationId: `app.held`
-versionName: `2.1.0`
-versionCode: `3`
+- **Tag / Version**: `v4.4.0` (`versionName = "4.4.0"`, `versionCode = 13`)
+- **Application ID**: `app.held` (optional Play override via `-PplayAppId=space.notified.app`)
+- **SDK Targets**: `minSdk = 29`, `compileSdk = 37` (`compileSdkMinor = 2`), `targetSdk = 37`
+- **Toolchain**: JDK 17 or 21, Gradle `9.6.0` (wrapper included), AGP `9.5.3`, Kotlin `2.5.0`, KSP `2.3.15`
 
-This commit is the v2.1 release. The archive `held-repo.tar.gz` is the full source tree at that commit, including `.git` history, `signing/held-v1-debug.keystore`, and the Gradle wrapper.
+## Prerequisites
 
-## Release signing
+Point `ANDROID_HOME` to your Android SDK (with platform `37.2`). Do not commit `local.properties` or any keystore files under `signing/`.
 
-The release build uses `signing/held-v1-debug.keystore`. It is the same Android debug certificate that signed v1 (`artifacts/held-debug.apk`), so 2.1.0 installs over v1.
+## Build Flavors & Signing
 
-- Keystore file: `signing/held-v1-debug.keystore`
-- Keystore password: `android`
-- Key alias: `androiddebugkey`
-- Key password: `android`
+Two product flavors are defined in `app/build.gradle.kts`:
 
-Certificate SHA-256: `2479d7d401952cb6ade41fb354a9960285fc0c943c61b53f2a0d5c03b852badf`
+1. **`sideload` (GitHub Release APK)**:
+   - Keeps the original v1 signing certificate (`signing/held-v1-debug.keystore`) so existing sideload users upgrade in place without losing local SQLite history.
+   - Pass credentials via Gradle properties: `SIDELOAD_STORE_PASS`, `SIDELOAD_KEY_PASS`.
+   - Build command:
+     ```bash
+     ./gradlew :app:assembleSideloadRelease
+     ```
+2. **`play` (Google Play App Bundle `.aab`)**:
+   - Uses a dedicated upload keystore at `signing/held-play-upload.jks` (`HELD_PLAY_STORE_PASS`, `HELD_PLAY_KEY_ALIAS`, `HELD_PLAY_KEY_PASS`).
+   - Build command:
+     ```bash
+     ./gradlew :app:bundlePlayRelease -PplayAppId=space.notified.app
+     ```
 
-## Build
+For clean FOSS source rebuilds (such as F-Droid), supply your own keystore or strip the `signingConfig` assignment in `app/build.gradle.kts`.
 
-Requires JDK 17 or 21 and Android SDK platform 37.2. Point `ANDROID_HOME` at the SDK. Do not rely on `local.properties`; it is machine-specific and is not in this archive.
-
-```bash
-tar -xzf held-repo.tar.gz
-cd tmp-f655526ad7d4c847
-export ANDROID_HOME="$HOME/android-sdk"
-./gradlew :app:assembleRelease
-```
-
-The signed APK is `app/build/outputs/apk/release/app-release.apk`.
-
-Unit tests:
+## Tests & Verification
 
 ```bash
-./gradlew :app:testDebugUnitTest
+./gradlew :app:testSideloadDebugUnitTest
+aapt2 dump permissions app/build/outputs/apk/sideload/release/app-sideload-release.apk
+sha256sum app/build/outputs/apk/sideload/release/app-sideload-release.apk
 ```
+
+Confirm `android.permission.INTERNET`, `QUERY_ALL_PACKAGES`, and `USE_EXACT_ALARM` are absent from the compiled manifest.

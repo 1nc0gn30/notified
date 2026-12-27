@@ -32,5 +32,8 @@ Supply your own Android signing keystore in `signing/` (not committed to Git) an
 
 
 
+## License
+Licensed under the [MIT License](LICENSE).
+
 ---
-Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform (nullai.sns)
+Engineered by Neal Frazier Tech (@1nc0gn30) • [NullAI Platform](https://nullai.tech)
