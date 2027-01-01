@@ -6,6 +6,7 @@
   <title>Notified — Offline Android Notification History &amp; Vault</title>
   <meta name="description" content="Save Android notification history 100% offline. Notified strips INTERNET permission, indexes cleared alerts &amp; OTPs in local SQLite, and runs LiteRT-LM AI." />
   <link rel="canonical" href="https://notified.space/" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -39,6 +40,22 @@
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Notified",
+        "url": "https://notified.space/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Neal Frazier Tech (@1nc0gn30) • NullAI Platform",
+        "url": "https://nullai.tech"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Notified", "item": "https://notified.space/" }
+        ]
+      },
       {
         "@type": ["SoftwareApplication", "MobileApplication"],
         "name": "Notified — Offline Android Notification History & Vault",
@@ -921,6 +938,30 @@ https://notified.space/privacy/</pre>
           <summary>How do I update from an earlier build?</summary>
           <p>Notified keeps the original signing certificate and Android package identifier on sideload builds, so installing Notified v4.4.0 upgrades in place without losing your local notification history, Smart Rules, or VIP contacts.</p>
         </details>
+      </div>
+    </section>
+    <section class="container" aria-labelledby="guides-heading" style="padding:56px 0 32px;border-top:1px solid var(--border, rgba(255,255,255,.12));">
+      <h2 id="guides-heading" style="margin:0 0 8px;font-size:1.5rem;">Android Notification Recovery Guides &amp; Privacy Comparisons</h2>
+      <p style="margin:0 0 22px;color:var(--muted, #a7b49b);max-width:66ch;">
+        Practical, zero-fluff guides for fixing Android's 24-hour history wipe, troubleshooting Samsung One UI &amp; Pixel notification logs, and comparing offline vaults against ad-supported loggers.
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+        <a href="/android-notification-history-24-hour-limit/" style="display:block;padding:18px;border:1px solid var(--border, rgba(255,255,255,.12));border-radius:10px;text-decoration:none;color:inherit;">
+          <strong style="display:block;margin-bottom:6px;">Android's 24-Hour Notification History Limit &rarr;</strong>
+          <span style="font-size:.9rem;opacity:.82;">Why Android deletes dismissed alerts every 24 hours and how local SQLite archiving solves it.</span>
+        </a>
+        <a href="/guides/how-to-recover-accidentally-cleared-android-notifications/" style="display:block;padding:18px;border:1px solid var(--border, rgba(255,255,255,.12));border-radius:10px;text-decoration:none;color:inherit;">
+          <strong style="display:block;margin-bottom:6px;">Recover Accidentally Cleared Notifications &rarr;</strong>
+          <span style="font-size:.9rem;opacity:.82;">Step-by-step recovery for swiped-away OTP codes, delivery alerts, and missed texts.</span>
+        </a>
+        <a href="/guides/samsung-pixel-notification-history-missing-fix/" style="display:block;padding:18px;border:1px solid var(--border, rgba(255,255,255,.12));border-radius:10px;text-decoration:none;color:inherit;">
+          <strong style="display:block;margin-bottom:6px;">Samsung &amp; Pixel Missing History Fix &rarr;</strong>
+          <span style="font-size:.9rem;opacity:.82;">Exact One UI Advanced Settings paths, Deep Sleep exclusions, and Restricted Settings fixes.</span>
+        </a>
+        <a href="/notified-vs-notisave-offline-privacy/" style="display:block;padding:18px;border:1px solid var(--border, rgba(255,255,255,.12));border-radius:10px;text-decoration:none;color:inherit;">
+          <strong style="display:block;margin-bottom:6px;">Notified vs. NotiSave &amp; Native History &rarr;</strong>
+          <span style="font-size:.9rem;opacity:.82;">Side-by-side comparison of INTERNET permissions, ads, retention windows, and AES-256 export.</span>
+        </a>
       </div>
     </section>
   </main>

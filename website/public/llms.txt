@@ -16,3 +16,9 @@
 - Features: 10-second Catch-Up Briefing, Smart Action Queue (1-tap OTP copy, missed calls, delivery `$/mile` grading), 4-mode visual mapping (App-Tag Network, Attention Flow, 24h Pulse & Heatmap, People Constellation), conditional Smart Rules, optional Floating Triage HUD, and optional on-device Google AI Edge LiteRT-LM models (Gemma / Qwen).
 - Backups: JSON, AES-256-GCM encrypted backup, CSV, and Obsidian Markdown.
 - Data deletion: 1-tap wipe inside Settings -> Vault Health -> Wipe local history, or uninstalling the app.
+
+## Android Notification Guides & Comparisons
+- Android's 24-Hour Notification History Limit: https://notified.space/android-notification-history-24-hour-limit/
+- How to Recover Accidentally Cleared Android Notifications: https://notified.space/guides/how-to-recover-accidentally-cleared-android-notifications/
+- Samsung Galaxy & Google Pixel Missing Notification History Fix: https://notified.space/guides/samsung-pixel-notification-history-missing-fix/
+- Notified vs. NotiSave & Android Built-In History (Privacy Compared): https://notified.space/notified-vs-notisave-offline-privacy/
